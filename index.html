@@ -330,7 +330,9 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none}
-  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .grid{grid-template-columns:none;grid-auto-columns:88%;grid-auto-rows:max-content;grid-auto-flow:column;align-items:start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 14px}
+  .grid::-webkit-scrollbar{display:none}
+  .grid>.clip{scroll-snap-align:start}
   .clip{padding:14px 16px}
   .clip.camp{grid-column:auto}
   .rv{grid-template-columns:minmax(0,1fr)}
@@ -423,7 +425,7 @@ try{window.claude?.use?.('downloads').then(d=>{dl=d;if(d)fetch(u).then(r=>r.ok?r
 document.addEventListener('click',e=>{const a=e.target.closest('.cvband');if(!a||!dl||!pdf)return;e.preventDefault();dl.save({filename:'Curriculo_Rafael_de_Oliveira.pdf',data:pdf}).catch(err=>{if(err&&err.code==='declined')return;const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.click()})});})();
 const mag='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h11l5 4v12H4z"/><path d="M15 4v4h5M8 11h8M8 15h8M8 7h4"/></svg>';
 chips.innerHTML=F.map(([k,l],i)=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="false">${k==='rev'?mag:''}${l}</button>`).join('');
-function filter(f){chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));grid.querySelectorAll('.clip').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)))}
+function filter(f){chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));grid.querySelectorAll('.clip').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));grid.scrollLeft=0}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.f)});
 filter('all');
 
