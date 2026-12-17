@@ -50,8 +50,8 @@ A fonte **Archivo** vem do Google Fonts, então precisa de internet para carrega
 
 | Seção | Seletor / id | O que tem |
 |---|---|---|
-| Abertura | `header.hero` | Marca estática **"Portfólio"** com filete laranja, nome **RAFAEL DE OLIVEIRA**, apresentação como jornalista, assessor de imprensa e psicólogo, frase "+8 anos de experiência em comunicação estratégica para diferentes públicos", foto original sobre formas abstratas em grafite e laranja, áreas profissionais clicáveis (Jornalista, Assessor de imprensa, Redator publicitário e Copywriter) que filtram os trabalhos, ícones de LinkedIn e WhatsApp e links para projetos e apresentação. No desktop também há menu para as seções. |
-| Trabalhos publicados | `section.work#trabalhos` | Título, frase em negrito ("Comunicar bem é entender o público antes de escrever para ele."), abas de filtro e a grade de cartões (`#grid`). |
+| Abertura | `header.hero` | Marca estática **"Portfólio"** com filete laranja, nome **RAFAEL DE OLIVEIRA**, apresentação como jornalista, assessor de imprensa e psicólogo, frase "+8 anos de experiência em comunicação estratégica para diferentes públicos", foto original sobre formas abstratas em degradê azul e textura pontilhada grafite-azul, áreas profissionais clicáveis (Jornalista, Assessor de imprensa, Redator publicitário e Copywriter) que filtram os trabalhos, ícones de LinkedIn e WhatsApp e links para projetos e apresentação. No desktop também há menu para as seções. |
+| Trabalhos publicados | `section.work#trabalhos` | Título, frase em negrito ("Comunicar bem é entender o público antes de escrever para ele."), abas de filtro e carrossel horizontal de cartões sobrepostos em perspectiva (`#grid`), com o cartão central em destaque e navegação por arraste ou rolagem horizontal. |
 | Quem sou eu? | `section.about#sobre` | Fundo em degradê azul-claro, foto recortada com contorno laranja e etiqueta "Jornalista e psicólogo", título "Olá! Sou **Rafael** de Oliveira" e texto em duas colunas com trechos em negrito. |
 | Experiência profissional | `section.exp#curriculo` | Lista de cargos (cargo em laranja, empresa e período em cinza), Competências (etiquetas pequenas), Formação e, no fim, o cartão azul **"Veja o currículo completo"** que baixa o PDF. |
 | Contato | `section.contact#contato` | Fundo escuro, "Tem um projeto? **Vamos conversar.**" (segunda parte em laranja), botão azul **"Clique aqui e fale comigo"** (abre o WhatsApp), e-mail com botão copiar, LinkedIn e rodapé. Há também um ícone azul flutuante do WhatsApp no canto inferior direito, visível em todas as seções. |
@@ -72,7 +72,7 @@ Campos:
 - `s`: nome do veículo no rodapé ("Ler em …"). `u`: link. **Sem `u`, o cartão não é clicável e mostra a descrição completa**; com `u`, a descrição fica limitada a 2 linhas.
 - `cv`: caminho da capa (só revistas, ex.: `'assets/capa-revista-maxima.jpg'`). Cartões com capa ganham a classe `mag`.
 
-Para a grade não ficar com buraco: no desktop são 3 colunas, no tablet 2 e no celular 2. Hoje são 12 cartões (4 linhas de 3 no desktop).
+Os cartões aparecem sobrepostos em uma faixa horizontal com perspectiva; o cartão mais próximo do centro fica em destaque. No celular, deslize para o lado; no desktop, arraste com o mouse ou use a rolagem horizontal. Os filtros continuam mostrando apenas os trabalhos da categoria selecionada.
 
 ### `const F` — abas de filtro
 
@@ -98,7 +98,7 @@ Tokens em `:root` no começo do `<style>`:
 Degradê azul usado em pontos de clique: `#1a5fc0 → #2f7fe0` (botões de WhatsApp e ícones sociais ao passar o mouse).
 
 Regras combinadas com o Rafael:
-- Laranja é **detalhe**, nunca fundo de botão. O azul indica "onde clicar".
+- Laranja é usado como detalhe e no botão **"Ver projetos"**; os demais elementos clicáveis mantêm os tratamentos azuis.
 - Fonte principal: **Archivo** (larguras e pesos variáveis). A Courier Prime também é carregada pelo Google Fonts.
 - Animações: os ícones de áreas profissionais aumentam ao passar o mouse; os cartões de trabalhos crescem ou levantam, **inclusive os sem link**. O cartão do currículo tem uma retinha animada e um sublinhado que aparece no hover.
 - A página deve funcionar bem no celular (testar em ~390px de largura) e nunca ter rolagem horizontal.
@@ -165,6 +165,6 @@ PY
 2. Testar em largura de desktop (~1280px) e de celular (~390px).
 3. Conferir que a marca "Portfólio" anima, que os links sociais e CTAs da abertura funcionam.
 4. Conferir que cada aba de filtro mostra os cartões certos; clicar na categoria ativa remove o filtro e mostra todos.
-5. Conferir que a grade de trabalhos não tem buraco.
+5. Conferir que o carrossel de trabalhos pode ser arrastado e percorre todos os cartões.
 6. Conferir os links: matérias, PDF do currículo, WhatsApp e LinkedIn.
 7. Reler os textos alterados procurando palavras repetidas e erros de português.
