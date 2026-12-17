@@ -419,7 +419,7 @@ const W=[
  {t:'jor',r:'Jornalismo diário',d:'2020 – 2024',h:'Portal T1',p:'Mais de três anos coordenando a produção diária do portal: pautas, entrevistas, edição, alimentação do site e SEO.'},
  {t:'jor',r:'Redator · ULBRA',d:'fev – nov 2023',h:'Portal (EN)Cena',p:'Criação, produção e edição de matérias sobre psicologia e saúde mental para o portal da ULBRA.'}
 ];
-const F=[['ass','Assessoria'],['copy','Blogs e landing pages'],['jor','Redator'],['rev','Revistas']];
+const F=[['ass','Assessoria'],['copy','Blogs e landing pages'],['jor','Redação'],['rev','Revistas']];
 const grid=document.getElementById('grid'),chips=document.getElementById('chips');
 grid.innerHTML=W.map(w=>{const tag=w.u?'a':'div',attr=w.u?` href="${esc(w.u)}" target="_blank" rel="noopener"`:'';const body=`<div class="ret cap"><span>${esc(w.r)}</span><i>${esc(w.d)}</i></div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p>`;const cov=w.cv?`<div class="rv"><img class="cover" src="${w.cv}" alt="${esc(w.ca)}"><div class="rvt">${body}</div></div>`:body;return `<${tag} class="clip${w.dark?' dark':''}${w.cv?' mag':''}" data-t="${w.t}"${attr}>${cov}${w.s?`<div class="src">${w.u?'Ler em ':''}${esc(w.s)}${w.u?' ↗':''}</div>`:''}</${tag}>`}).join('');
 (()=>{let dl=null,pdf=null;const u='curriculo-rafael-de-oliveira.pdf';

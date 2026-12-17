@@ -76,7 +76,7 @@ No desktop, os cartões aparecem em uma grade responsiva de três colunas (duas 
 
 ### `const F` — abas de filtro
 
-Abas: **Assessoria, Blogs e landing pages, Redator, Revistas**. Não existe aba "Tudo": a página começa mostrando todos os cartões, e clicar novamente na categoria ativa remove o filtro. Não existe aba "Campanha": o cartão da Campanha ao Senado fica em Assessoria.
+Abas: **Assessoria, Blogs e landing pages, Redação, Revistas**. Não existe aba "Tudo": a página começa mostrando todos os cartões, e clicar novamente na categoria ativa remove o filtro. Não existe aba "Campanha": o cartão da Campanha ao Senado fica em Assessoria.
 
 ### Textos fixos no HTML
 
