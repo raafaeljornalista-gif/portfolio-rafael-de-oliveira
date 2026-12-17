@@ -11,11 +11,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfoliorafaeldeoliveira.com/">
 <meta property="og:image" content="https://portfoliorafaeldeoliveira.com/assets/foto-capa.webp">
-<meta name="claude:search" content="Portfólio de Rafael de Oliveira, jornalista, assessor de imprensa e psicólogo. A abertura combina o nome em destaque, comunicação estratégica, reputação e comportamento humano, foto original sobre formas gráficas abstratas em grafite e laranja, áreas de atuação e links para projetos e apresentação. Depois vêm a roleta de trabalhos, trabalhos publicados com filtros, sobre, currículo em PDF e contatos.">
+<meta name="claude:search" content="Portfólio de Rafael de Oliveira, jornalista, assessor de imprensa, redator publicitário, copywriter e psicólogo. A abertura tem a palavra Portfólio em movimento, nome e apresentação, foto original sobre formas gráficas abstratas em grafite e laranja, áreas profissionais, redes sociais e links para projetos e apresentação. Depois vêm trabalhos publicados com filtros, sobre, currículo em PDF e contatos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap">
 <style>
-/* Fundo claro, tinta grafite e um único detalhe laranja; roda de cartões que oscila como seletor */
+/* Fundo claro, tinta grafite e detalhes laranja na apresentação do portfólio */
 :root{color-scheme:light;--bg:#f2f1ed;--sky:#cfe2f5;--bg2:#ffffff;--ink:#16181b;--mute:#5d636b;--line:rgba(22,24,27,.14);--red:#e85a2c;--navy:#14171b;--card:#ffffff;--cmute:#5d636b;--cline:#dcdcd6;--gr:#2a2e34;--paper:#f3f2ee}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -24,21 +24,29 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:850;line-h
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
 .cap{font-size:12.5px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;line-height:1.25}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*:not(.sway):not(.word),*::before,*::after{animation:none!important;transition:none!important}.sway{animation-duration:9s!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
 .hero{position:relative;padding-block:28px 34px;overflow:hidden}
-.hero-top{position:relative;display:flex;align-items:center;gap:clamp(18px,4vw,52px);margin-bottom:clamp(34px,4vw,54px)}
-.hero-top::after{content:"";position:absolute;right:2px;top:0;width:18px;height:18px;border-top:2px solid var(--ink);border-right:2px solid var(--ink)}
-.hero-brand{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
-.hero-brand strong{font-size:clamp(22px,2.4vw,32px);font-style:italic;font-weight:850;letter-spacing:-.055em;white-space:nowrap}
-.hero-brand span{height:4px;flex:1;background:var(--red);border-radius:4px}
+.hero-top{position:relative;display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-bottom:clamp(34px,4vw,54px)}
+.hero-brand{display:flex;align-items:center;gap:18px;flex:1;min-width:0;perspective:900px}
+.hero-brand strong{--depth:clamp(7px,.8vw,11px);position:relative;display:block;flex:none;font-family:Archivo,sans-serif;font-stretch:125%;font-size:clamp(22px,2.4vw,32px);font-weight:900;line-height:.9;letter-spacing:-.02em;white-space:nowrap;transform-style:preserve-3d;animation:hero-roll 2.6s ease-in-out infinite alternate}
+.hero-brand strong>span{display:block}
+.hero-brand strong .ghost{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px var(--ink);pointer-events:none}
+.hero-brand strong .g1{transform:rotateX(58deg) translateZ(var(--depth));opacity:.9}
+.hero-brand strong .g2{transform:rotateX(-58deg) translateZ(var(--depth));opacity:.75}
+.hero-brand .hero-rule{height:4px;flex:1;background:var(--red);border-radius:4px}
+@keyframes hero-roll{from{transform:rotateX(-24deg)}to{transform:rotateX(24deg)}}
 .hero nav{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:flex-end;align-items:center;padding-right:24px}
 .hero nav a{text-decoration:none;padding:8px 0;font-size:13px;font-weight:600;color:var(--mute)}
 .hero nav a:hover{color:var(--red)}
+.hero-social{display:flex;align-items:center;gap:4px}
+.hero-social a{display:grid;width:36px;height:36px;place-items:center;border-radius:50%;color:var(--mute);transition:color .2s,background .2s}
+.hero-social a:hover{color:#1a5fc0;background:rgba(26,95,192,.08)}
+.hero-social svg{width:19px;height:19px;fill:currentColor}
 .hero-main{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-rows:auto auto;grid-template-areas:"copy visual" "actions visual";gap:0 clamp(28px,5vw,68px);align-items:center}
 .hero-copy{grid-area:copy;position:relative;z-index:3}
 .hero-name{font-stretch:68%;font-weight:950;font-size:clamp(72px,8vw,116px);line-height:.78;letter-spacing:-.065em;text-transform:uppercase}
@@ -56,7 +64,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
 .hero-texture{position:absolute;top:10%;right:0;width:70%;height:67%;background:radial-gradient(circle,rgba(255,255,255,.72) 1px,transparent 1.6px) 0 0/7px 7px,linear-gradient(135deg,#202328,var(--navy));clip-path:polygon(10% 0,100% 0,89% 100%,0 89%);transform:rotate(3deg)}
 .hero-shape{position:absolute;left:7%;bottom:11%;width:68%;height:76%;border-radius:42% 10% 12% 18% / 22% 10% 14% 12%;background:var(--red);clip-path:polygon(16% 0,100% 0,88% 100%,0 100%,0 38%)}
 .hero-photo{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.hero-services{position:absolute;right:0;bottom:0;left:0;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:14px 10px;border-bottom:5px solid var(--red);border-radius:22px;background:rgba(242,241,237,.97);box-shadow:0 12px 28px -20px rgba(0,0,0,.4)}
+.hero-services{position:absolute;right:0;bottom:0;left:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:14px 10px;border-bottom:5px solid var(--red);border-radius:22px;background:rgba(242,241,237,.97);box-shadow:0 12px 28px -20px rgba(0,0,0,.4)}
 .hero-service{display:flex;min-height:74px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 8px;text-align:center;font-size:14px;font-weight:700;line-height:1.15}
 .hero-service+.hero-service{border-left:1px solid rgba(232,90,44,.7)}
 .hero-service svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -72,10 +80,21 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <div class="hero-brand"><strong>Portfólio</strong><span aria-hidden="true"></span></div>
+      <div class="hero-brand">
+        <strong class="hero-word" aria-label="Portfólio"><span>Portfólio</span><span class="ghost g1" aria-hidden="true">Portfólio</span><span class="ghost g2" aria-hidden="true">Portfólio</span></strong>
+        <span class="hero-rule" aria-hidden="true"></span>
+      </div>
       <nav aria-label="Seções">
         <a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#curriculo">Currículo</a><a href="#contato">Contato</a>
       </nav>
+      <div class="hero-social" role="group" aria-label="Redes sociais">
+        <a href="https://www.linkedin.com/in/rafael-oliveira-374234318" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM3.7 8.5h3v11h-3v-11Zm5 0h2.9V10h.1c.4-.8 1.4-1.8 3-1.8 3.2 0 3.8 2.1 3.8 4.8v6.5h-3v-5.8c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v5.9h-3v-11Z"/></svg>
+        </a>
+        <a href="https://wa.me/5563985120651" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        </a>
+      </div>
     </div>
     <div class="hero-main">
       <div class="hero-copy">
@@ -90,15 +109,19 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
         <div class="hero-services" aria-label="Áreas de atuação">
           <div class="hero-service">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="15" height="18" rx="1"/><path d="M7 7h9M7 10h9M7 14h4M7 17h4M19 7h2v14h-2"/></svg>
-            <span>Jornalismo</span>
+            <span>Jornalista</span>
           </div>
           <div class="hero-service">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 5V5L7 10H3zM7 14l2 6h4l-3-7M19 9a4 4 0 0 1 0 6"/></svg>
             <span>Assessoria<br>de imprensa</span>
           </div>
           <div class="hero-service">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-7 3 4 4 0 0 0-1 7 4 4 0 0 0 3 7 4 4 0 0 0 5 1zM12 3a4 4 0 0 1 7 3 4 4 0 0 1 1 7 4 4 0 0 1-3 7 4 4 0 0 1-5 1zM9 7v2m6-2v2m-7 3h2m4 0h2m-7 4 2 1m4-1-2 1"/></svg>
-            <span>Psicologia</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m7 13 4 4"/></svg>
+            <span>Redator<br>publicitário</span>
+          </div>
+          <div class="hero-service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg>
+            <span>Copywriter</span>
           </div>
         </div>
       </div>
@@ -109,63 +132,6 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
     </div>
   </div>
 </header>
-
-<style>
-.wheel{position:relative;height:clamp(360px,45vw,540px);overflow:hidden;--r:clamp(330px,46vw,600px);--cw:clamp(128px,15vw,200px)}
-.pivot{position:absolute;left:50%;bottom:calc(var(--r) * -0.55);width:0;height:0}
-.spin{position:absolute;left:0;top:0;transition:rotate .7s cubic-bezier(.2,.8,.2,1)}
-.sway{position:absolute;animation:sway 6s ease-in-out infinite alternate!important}
-.wheel.held .sway{animation-play-state:paused}
-@keyframes sway{from{rotate:-12deg}to{rotate:12deg}}
-.cardw{position:absolute;left:0;top:0;width:var(--cw);aspect-ratio:3/4;transform-origin:50% 50%;
-  transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) translate(-50%,-50%)}
-.cardw:not(:has(.ph)) .c{scale:.84;transform-origin:50% 15%;transition:scale .35s cubic-bezier(.2,.8,.2,1.3),box-shadow .35s}
-.cardw:not(:has(.ph)):hover{z-index:6}
-.cardw:not(:has(.ph)) .c:hover,.cardw:not(:has(.ph)) .c:focus-visible{scale:.97;box-shadow:0 26px 44px -18px rgba(0,0,0,.45)}
-.c{position:absolute;inset:0;border-radius:16px;overflow:hidden;cursor:pointer;border:0;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font:inherit;color:inherit;
-  box-shadow:0 18px 40px -14px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.c.sel{transform:translateY(-22px) scale(1.1);box-shadow:0 28px 50px -14px rgba(0,0,0,.55)}
-.c.k{background:var(--navy);color:#f2f2ef}.c.r{background:var(--gr);color:var(--paper)}.c.w{background:#fff;color:var(--navy)}
-.c .tag{font-size:10.5px;font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:6px}
-.c .big{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(30px,4.2vw,56px);line-height:.92}
-.c{container-type:inline-size}
-.c .opt{font-family:Archivo,sans-serif;font-stretch:88%;font-weight:900;font-size:13.6cqi;line-height:.95;letter-spacing:-.01em;hyphens:none;white-space:nowrap}
-.c .opt{margin-top:6px;padding-top:12px;border-top:3px solid var(--red);width:fit-content}
-.c:has(.opt){justify-content:center;gap:14px}
-.c .sm.sm-l{font-size:clamp(10px,7.6cqi,14px)!important}
-.c .sm{font-size:clamp(12px,9.5cqi,17px);line-height:1.3;font-weight:600;text-wrap:balance;opacity:.85}
-.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c.ph{padding:0;overflow:visible;background:linear-gradient(135deg,#0d2f63 0%,#1f6fd6 55%,#7fb4ee 100%);clip-path:inset(-40% 0 0 0 round 16px)}.c.ph img{inset:auto;left:50%;bottom:0;translate:-50% 0;width:165%;height:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}.c.ph .tag{position:absolute;top:12px;right:12px;left:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.c .ico{align-self:center;width:62%;aspect-ratio:1;border-radius:50%;border:clamp(8px,1.4vw,14px) solid var(--navy);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(46px,7vw,90px);line-height:1;padding-top:.28em}
-.c.k .ico{border-color:var(--paper);color:var(--paper)}
-.lines{background-image:linear-gradient(#dcdcd6 1px,transparent 1px);background-size:100% 16px}
-.me{position:absolute;left:50%;bottom:calc(var(--r) * -0.55);width:calc(var(--r) * 1.5);aspect-ratio:1;translate:-50% 50%;pointer-events:none}
-.me svg{width:100%;height:100%;overflow:visible;animation:turn 40s linear infinite}
-@keyframes turn{to{rotate:360deg}}
-.me b{position:absolute;left:50%;top:calc(2% - 34px);translate:-50% 0;font-stretch:125%;font-weight:900;font-size:18px;text-align:center;line-height:1}
-.me b::before{content:"";display:block;width:0;height:0;margin:0 auto 6px;border-inline:7px solid transparent;border-bottom:10px solid var(--ink)}
-.ctrl{position:absolute;inset:46% 0 auto 0;padding-inline:max(18px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}.ctrl button{pointer-events:auto}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-.ctrl button:hover{background:var(--ink);color:var(--bg)}
-.ctrl button:disabled{opacity:.38;cursor:not-allowed}
-.ctrl button:disabled:hover{background:var(--bg);color:var(--ink)}
-.say{position:absolute;left:50%;top:14px;translate:-50% 0;width:min(560px,92%);text-align:center;z-index:2}
-.say b{display:block;font-stretch:115%;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(28px,3.8vw,42px);line-height:1.15;margin-bottom:4px}
-.say span{display:block;white-space:pre-line;color:var(--mute);font-size:14.5px;min-height:3.2em}
-.say a{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
-</style>
-<section class="wheel" id="roda" aria-label="Seletor de trabalhos">
-  <div class="say" aria-live="polite"><b id="say-t">Rafael de Oliveira</b><span id="say-p"></span></div>
-  <div class="pivot"><div class="sway"><div class="spin" id="spin"></div></div></div>
-  <div class="me" aria-hidden="true">
-    <svg viewBox="-100 -100 200 200"><defs><path id="ring" d="M0,-86 a86,86 0 1,1 0,172 a86,86 0 1,1 0,-172"/></defs>
-      <circle r="96" fill="none" stroke="currentColor" stroke-dasharray="3 5" opacity=".55"/>
-      <text font-size="6.5" letter-spacing="2.5" fill="currentColor" opacity=".7" font-family="Archivo,sans-serif" font-weight="600"><textPath href="#ring">PORTFÓLIO · RAFAEL DE OLIVEIRA · PORTFÓLIO · RAFAEL DE OLIVEIRA ·</textPath></text>
-    </svg>
-    <b>Eu</b>
-  </div>
-  <div class="ctrl"><button type="button" id="prev" aria-label="Cartão anterior">◀</button><button type="button" id="next" aria-label="Próximo cartão">▶</button></div>
-</section>
 
 <style>
 .facts{border-block:1.5px solid var(--ink)}
@@ -358,8 +324,13 @@ a.clip.cvband:hover{filter:brightness(1.08)}
 @media(max-width:640px){
   .wrap{padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
   .hero{padding-block:14px 24px}
-  .hero-top{margin-bottom:28px}
-  .hero-brand strong{font-size:23px}
+  .hero-top{gap:12px;margin-bottom:28px}
+  .hero-brand{gap:10px}
+  .hero-brand strong{font-size:22px}
+  .hero-brand .hero-rule{height:3px}
+  .hero-social{gap:2px}
+  .hero-social a{width:32px;height:32px}
+  .hero-social svg{width:18px;height:18px}
   .hero nav{display:none}
   .hero-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"copy" "visual" "actions";gap:0;align-items:start}
   .hero-copy{grid-area:copy}
@@ -375,12 +346,6 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .hero-visual::after{bottom:76px;left:-4px;width:20px;height:20px}
   .hero-actions{grid-area:actions;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
   .hero-btn{width:100%;min-height:46px;padding-inline:16px;font-size:15px}
-  .wheel{height:340px;--r:clamp(270px,76vw,300px);--cw:clamp(108px,29vw,120px)}
-  .say{top:8px;width:calc(100% - 32px)}
-  .say b{font-size:25px}
-  .say span{font-size:13px;min-height:2.8em}
-  .ctrl{inset:58% 0 auto}
-  .ctrl button{width:44px;height:44px}
   .work{padding-block:32px 36px}
   .head{align-items:flex-start}
   .head{gap:12px;margin-bottom:16px}
@@ -422,9 +387,6 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .hero-visual{min-height:285px}
   .hero-service{font-size:9.5px}
   .hero-service svg{width:20px;height:20px}
-  .wheel{height:330px;--r:270px;--cw:108px}
-  .say b{font-size:23px}
-  .say span{font-size:12.5px}
   .head h2,.box h2{font-size:34px}
   .contact h2{font-size:38px}
 }
@@ -435,41 +397,7 @@ a.clip.cvband:hover{filter:brightness(1.08)}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* Roda de cartões */
-const C=[
- {k:'w lines',opt:'Jornalista',sm:'Escrevo notícias para portais e blogs',t:'Jornalista',p:'Escrevo notícias para portais e blogs.',go:'#trabalhos',f:'jor'},
- {k:'k',opt:'Assessor|de imprensa',sm:'Cuido da relação com a imprensa',t:'Assessor de imprensa',p:'Cuido da relação com a imprensa, de releases a notas oficiais.',go:'#trabalhos',f:'ass'},
- {k:'ph',t:'Rafael de Oliveira',p:'',go:'#trabalhos'},
- {k:'w',opt:'Redator|publicitário',sm:'Crio textos para campanhas e marcas, comunicação on e off',t:'Redator publicitário',p:'Crio textos para campanhas e marcas, comunicação on e off.',go:'#trabalhos',f:'rev'},
- {k:'r',opt:'Copywriter',sm:'Escrevo copies para blogs e landing pages com foco em conversão, SEO e resultado para o cliente.',t:'Copywriter',p:'Escrevo copies para blogs e landing pages com foco em conversão, SEO e resultado para o cliente.',go:'#trabalhos',f:'copy'},
-];
-const foto='assets/foto-capa.webp';
-const spin=document.getElementById('spin'),wheel=document.getElementById('roda');
-const step=()=>innerWidth<640?21:16;
-let sel=2;
-spin.innerHTML=C.map((c,i)=>{
-  const inner=c.k==='ph'
-    ?`<img src="assets/foto-capa.webp" alt="Rafael de Oliveira">`
-    :`${c.ico?`<div class="ico">${c.ico}</div>`:c.opt?`<div class="opt">${c.opt.split('|').map(esc).join('<br>')}</div>`:`<div class="big">${esc(c.big)}</div>`}<div class="sm${c.sm.length>50?' sm-l':''}">${esc(c.sm)}</div>`;
-  return `<div class="cardw" data-i="${i}"><button type="button" class="c ${c.k==='ph'?'ph':c.k}" data-i="${i}" aria-label="${esc(c.t)}">${inner}</button></div>`}).join('');
-const place=()=>{const s=step();spin.querySelectorAll('.cardw').forEach(w=>w.style.setProperty('--a',((+w.dataset.i-sel)*s)+'deg'))};
-const sayT=document.getElementById('say-t'),sayP=document.getElementById('say-p');
-const prev=document.getElementById('prev'),next=document.getElementById('next');
-const show=()=>{place();spin.querySelectorAll('.c').forEach(b=>b.classList.toggle('sel',+b.dataset.i===sel));const c=C[sel];sayT.textContent=c.t;
-  const link=c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir ↗</a>`:`<a href="${c.go}" data-f="${c.f||''}">${c.f?'Ver trabalhos ↓':'Ver mais ↓'}</a>`;sayP.innerHTML=esc(c.p)+' '+link;
-  prev.disabled=sel===0;next.disabled=sel===C.length-1;
-  prev.setAttribute('aria-disabled',String(prev.disabled));next.setAttribute('aria-disabled',String(next.disabled))};
-const fit=()=>spin.querySelectorAll('.c .opt').forEach(o=>{const c=o.parentElement,avail=c.clientWidth-28;o.style.fontSize='';const w=o.scrollWidth;if(!w)return;const cur=parseFloat(getComputedStyle(o).fontSize);let fs=cur*avail/w;fs=Math.min(fs,c.clientWidth*.3,(c.clientHeight*.5)/(o.querySelectorAll('br').length+1)/.95);o.style.fontSize=fs+'px'});
-addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
-const go=d=>{sel=Math.max(0,Math.min(C.length-1,sel+d));show();wheel.classList.add('held');clearTimeout(go.t);go.t=setTimeout(()=>wheel.classList.remove('held'),4000)};
-prev.addEventListener('click',()=>go(-1));
-next.addEventListener('click',()=>go(1));
-spin.addEventListener('click',e=>{const b=e.target.closest('.c');if(!b)return;sel=+b.dataset.i;show();const c=C[sel];if(c.f)filter(c.f);const t=document.querySelector(c.go||'#trabalhos');t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-wheel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-sayP.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a&&a.dataset.f)filter(a.dataset.f)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
-addEventListener('resize',place);
-show();fit();
 
 /* Trabalhos */
 const W=[
