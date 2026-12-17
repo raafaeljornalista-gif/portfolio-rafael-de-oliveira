@@ -324,19 +324,25 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .say span{font-size:13px;min-height:2.8em}
   .ctrl{inset:58% 0 auto}
   .ctrl button{width:44px;height:44px}
-  .work{padding-block:48px 56px}
+  .work{padding-block:32px 36px}
   .head{align-items:flex-start}
-  .head h2{font-size:38px}
-  .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
+  .head{gap:12px;margin-bottom:16px}
+  .head h2{font-size:34px}
+  .head p{font-size:14px;line-height:1.4}
+  .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:none}
-  .grid{grid-template-columns:none;grid-auto-columns:88%;grid-auto-rows:max-content;grid-auto-flow:column;align-items:start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 14px}
-  .grid::-webkit-scrollbar{display:none}
-  .grid>.clip{scroll-snap-align:start}
-  .clip{padding:14px 16px}
+  .chips button{flex:none;min-height:36px;padding-inline:12px;font-size:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:8px;padding:0}
+  .clip{gap:6px;padding:10px;border-radius:10px}
+  .grid .clip .ret{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:clamp(9px,2.5vw,10px);line-height:1.2}
+  .grid .clip .ret i{white-space:normal;overflow-wrap:anywhere}
+  .grid .clip h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:clamp(12px,3.6vw,14px);line-height:1.15}
+  .grid .clip p{font-size:clamp(10.5px,3.1vw,12px);line-height:1.35}
+  .grid .clip .src{padding-top:6px;font-size:11px;line-height:1.25}
   .clip.camp{grid-column:auto}
-  .rv{grid-template-columns:minmax(0,1fr)}
-  .rv .cover{width:120px}
+  .rv{grid-template-columns:36px minmax(0,1fr);gap:8px}
+  .rv .cover{width:36px;transform:none;box-shadow:none}
+  .rvt{gap:6px}
   .cvlink small{display:none}
   .exp{padding-block:56px}
   .box{grid-template-columns:minmax(0,1fr)}
