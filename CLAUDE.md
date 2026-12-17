@@ -50,7 +50,7 @@ A fonte **Archivo** vem do Google Fonts, então precisa de internet para carrega
 
 | Seção | Seletor / id | O que tem |
 |---|---|---|
-| Abertura | `header.hero` | Marca **"Portfólio"** com movimento 3D e filete laranja, nome **RAFAEL DE OLIVEIRA**, apresentação como jornalista, assessor de imprensa e psicólogo, frase "Comunicação estratégica, reputação e comportamento humano", foto original sobre formas abstratas em grafite e laranja, áreas profissionais (Jornalista, Assessor de imprensa, Redator publicitário e Copywriter), ícones de LinkedIn e WhatsApp e links para projetos e apresentação. No desktop também há menu para as seções. |
+| Abertura | `header.hero` | Marca estática **"Portfólio"** com filete laranja, nome **RAFAEL DE OLIVEIRA**, apresentação como jornalista, assessor de imprensa e psicólogo, frase "+8 anos de experiência em comunicação estratégica", foto original sobre formas abstratas em grafite e laranja, áreas profissionais clicáveis (Jornalista, Assessor de imprensa, Redator publicitário e Copywriter) que filtram os trabalhos, ícones de LinkedIn e WhatsApp e links para projetos e apresentação. No desktop também há menu para as seções. |
 | Trabalhos publicados | `section.work#trabalhos` | Título, frase em negrito ("Comunicar bem é entender o público antes de escrever para ele."), abas de filtro e a grade de cartões (`#grid`). |
 | Quem sou eu? | `section.about#sobre` | Fundo em degradê azul-claro, foto recortada com contorno laranja e etiqueta "Jornalista e psicólogo", título "Olá! Sou **Rafael** de Oliveira" e texto em duas colunas com trechos em negrito. |
 | Experiência profissional | `section.exp#curriculo` | Lista de cargos (cargo em laranja, empresa e período em cinza), Competências (etiquetas pequenas), Formação e, no fim, o cartão azul **"Veja o currículo completo"** que baixa o PDF. |
@@ -100,7 +100,7 @@ Degradê azul usado em pontos de clique: `#1a5fc0 → #2f7fe0` (botões de Whats
 Regras combinadas com o Rafael:
 - Laranja é **detalhe**, nunca fundo de botão. O azul indica "onde clicar".
 - Fonte principal: **Archivo** (larguras e pesos variáveis). A Courier Prime também é carregada pelo Google Fonts.
-- Animações: a marca "Portfólio" faz um movimento 3D; os cartões de trabalhos crescem ou levantam ao passar o mouse, **inclusive os sem link**. O cartão do currículo tem uma retinha animada e um sublinhado que aparece no hover.
+- Animações: os ícones de áreas profissionais aumentam ao passar o mouse; os cartões de trabalhos crescem ou levantam, **inclusive os sem link**. O cartão do currículo tem uma retinha animada e um sublinhado que aparece no hover.
 - A página deve funcionar bem no celular (testar em ~390px de largura) e nunca ter rolagem horizontal.
 
 ## Preferências de texto do Rafael (importante)
@@ -121,7 +121,7 @@ Regras combinadas com o Rafael:
 
 ## Fotos
 
-As fotos de `assets/` já estão recortadas. `foto-capa.webp` é a foto real usada na abertura; a abertura não altera o arquivo nem aplica filtros ao rosto. Para trocar ou melhorar uma foto:
+As fotos de `assets/` já estão recortadas. `foto-capa.webp` é a foto real usada na abertura e recebeu apenas o retoque pontual da pinta abaixo da boca; a abertura não aplica filtros ao rosto. Para trocar ou melhorar uma foto:
 
 ```bash
 pip install rembg onnxruntime pymatting pillow opencv-python
