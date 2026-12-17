@@ -220,7 +220,7 @@ a.clip.mag:hover .cover{transform:perspective(500px) rotateY(0) scale(1.04)}
   .about .txt p{font-size:14px;line-height:1.5}
 }
 @media(max-width:700px){
-  .about{padding-top:44px}
+  .about{padding-top:clamp(20px,5vw,28px)}
   .about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
   .ab-fig{width:min(100%,300px);margin-inline:auto}
   .ab-foto{max-width:300px}
@@ -356,7 +356,7 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .hero-visual::after{bottom:78px;left:-4px;width:20px;height:20px}
   .hero-actions{grid-area:actions;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
   .hero-btn{width:100%;min-height:46px;padding-inline:16px;font-size:15px}
-  .work{padding-block:32px 36px}
+  .work{padding-block:32px 20px}
   .head{align-items:flex-start}
   .head{gap:12px;margin-bottom:16px}
   .head h2{font-size:34px}
@@ -364,7 +364,7 @@ a.clip.cvband:hover{filter:brightness(1.08)}
   .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none;min-height:36px;padding-inline:12px;font-size:12px}
-  .grid{gap:16px;padding:24px 0 32px;scroll-padding-inline:0}
+  .grid{gap:16px;padding:24px 0 16px;scroll-padding-inline:0}
   .clip{gap:8px;padding:14px 16px;border-radius:12px}
   .grid .clip h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:clamp(14px,4vw,16px);line-height:1.15}
   .grid .clip p{font-size:clamp(12px,3.5vw,14px);line-height:1.4}
@@ -431,11 +431,23 @@ chips.innerHTML=F.map(([k,l])=>`<button type="button" id="f-${k}" data-f="${k}" 
 function updateArrows(){const maxScroll=grid.scrollWidth-grid.clientWidth;prev.disabled=grid.scrollLeft<=1;next.disabled=maxScroll<=1||grid.scrollLeft>=maxScroll-1}
 function moveGrid(direction){const card=grid.querySelector('.clip:not([hidden])');if(!card)return;grid.scrollBy({left:direction*(card.getBoundingClientRect().width+parseFloat(getComputedStyle(grid).gap)),behavior:'smooth'})}
 function filter(f){chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));grid.querySelectorAll('.clip').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));grid.scrollLeft=0;updateActiveCard();updateArrows()}
-function updateActiveCard(){const cards=[...grid.querySelectorAll('.clip:not([hidden])')];if(!cards.length)return;const center=grid.scrollLeft+grid.clientWidth/2;let current=0,distance=Infinity;cards.forEach((card,index)=>{const d=Math.abs(card.offsetLeft+card.offsetWidth/2-center);if(d<distance){distance=d;current=index}});grid.querySelectorAll('.clip').forEach(card=>{const index=cards.indexOf(card);card.classList.toggle('is-current',index===current);card.classList.toggle('is-left',index>=0&&index<current);card.classList.toggle('is-right',index>current)})}
+function updateActiveCard(){
+ const cards=[...grid.querySelectorAll('.clip:not([hidden])')];
+ if(!cards.length){grid.style.removeProperty('height');return}
+ const center=grid.scrollLeft+grid.clientWidth/2;
+ let current=0,distance=Infinity;
+ cards.forEach((card,index)=>{const d=Math.abs(card.offsetLeft+card.offsetWidth/2-center);if(d<distance){distance=d;current=index}});
+ grid.querySelectorAll('.clip').forEach(card=>{const index=cards.indexOf(card);card.classList.toggle('is-current',index===current);card.classList.toggle('is-left',index>=0&&index<current);card.classList.toggle('is-right',index>current)});
+ if(window.matchMedia('(max-width: 620px)').matches){
+  const style=getComputedStyle(grid);
+  const padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+  grid.style.height=`${Math.ceil(cards[current].getBoundingClientRect().height+padding)}px`;
+ }else grid.style.removeProperty('height');
+}
 grid.addEventListener('scroll',()=>requestAnimationFrame(()=>{updateActiveCard();updateArrows()}),{passive:true});
 prev.addEventListener('click',()=>moveGrid(-1));
 next.addEventListener('click',()=>moveGrid(1));
-window.addEventListener('resize',updateArrows,{passive:true});
+window.addEventListener('resize',()=>{updateActiveCard();updateArrows()},{passive:true});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.f)});
 filter('all');
 updateActiveCard();
