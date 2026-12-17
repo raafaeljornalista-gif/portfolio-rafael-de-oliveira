@@ -18,7 +18,7 @@ portfolio-rafael-de-oliveira/
 ├── index.html                         ← o site (HTML + CSS + JS num arquivo só)
 ├── curriculo-rafael-de-oliveira.pdf   ← currículo baixado pelo cartão azul
 ├── assets/
-│   ├── foto-capa.webp                 ← foto recortada (sem fundo) da roda do topo
+│   ├── foto-capa.webp                ← foto recortada (sem fundo), usada na abertura
 │   ├── foto-sobre.webp                ← foto recortada com contorno laranja ("Quem sou eu?")
 │   ├── capa-revista-maxima.jpg        ← capa da Revista Máxima
 │   └── capa-revista-bourbon.jpg       ← capa da revista de Natal do Bourbon Shopping
@@ -50,28 +50,15 @@ A fonte **Archivo** vem do Google Fonts, então precisa de internet para carrega
 
 | Seção | Seletor / id | O que tem |
 |---|---|---|
-| Topo | `header.hero` | Menu (Trabalhos, Sobre, Currículo, Contato), palavra **"Portfólio"** em 3D girando para cima e para baixo sobre um bloco azulado com filete laranja, linha "Jornalista · Assessor de imprensa", nome **RAFAEL DE OLIVEIRA**, frase e link **"Ver mais ↓"** (rola até `#trabalhos`). |
-| Roda giratória | `section.wheel#roda` | Cartões em arco que balançam para os lados. No centro, a foto recortada sobre cartão com degradê azul, com a cabeça "saindo" pela borda de cima. Setas ◀ ▶ trocam o cartão em destaque. Clicar num cartão filtra os trabalhos e rola até eles. Abaixo, o destaque **+8 anos** centralizado. |
-| Trabalhos publicados | `section.work#trabalhos` | Título, frase em negrito ("Comunicar bem é entender o público antes de escrever para ele."), abas de filtro e a grade de cartões (`#grid`). |
+| Abertura | `header.hero` | Marca estática **"Portfólio"** com filete laranja, nome **RAFAEL DE OLIVEIRA**, apresentação como jornalista, assessor de imprensa e psicólogo, frase "+8 anos de experiência em comunicação estratégica para diferentes públicos", foto original sobre uma forma azul e uma textura pontilhada em degradê laranja, áreas profissionais clicáveis (Jornalista, Assessor de imprensa, Redator publicitário e Copywriter) que filtram os trabalhos, ícones de LinkedIn e WhatsApp e links para projetos e apresentação. No desktop também há menu para as seções. |
+| Trabalhos publicados | `section.work#trabalhos` | Título, frase em negrito ("Comunicar bem é entender o público antes de escrever para ele."), abas de filtro e grade de cartões sem empilhamento no desktop; no celular, carrossel horizontal (`#grid`) com setas laterais ou arraste. |
 | Quem sou eu? | `section.about#sobre` | Fundo em degradê azul-claro, foto recortada com contorno laranja e etiqueta "Jornalista e psicólogo", título "Olá! Sou **Rafael** de Oliveira" e texto em duas colunas com trechos em negrito. |
 | Experiência profissional | `section.exp#curriculo` | Lista de cargos (cargo em laranja, empresa e período em cinza), Competências (etiquetas pequenas), Formação e, no fim, o cartão azul **"Veja o currículo completo"** que baixa o PDF. |
-| Contato | `section.contact#contato` | Fundo escuro, "Tem um projeto? **Vamos conversar.**" (segunda parte em laranja), botão azul **"Clique aqui e fale comigo"** (abre o WhatsApp), e-mail com botão copiar, LinkedIn e rodapé. |
+| Contato | `section.contact#contato` | Fundo escuro, "Tem um projeto? **Vamos conversar.**" (segunda parte em laranja), botão azul **"Clique aqui e fale comigo"** (abre o WhatsApp), e-mail com botão copiar, LinkedIn e rodapé. Há também um ícone azul flutuante do WhatsApp no canto inferior direito, visível em todas as seções. |
 
 ## Onde mudar o conteúdo (dados no JavaScript)
 
-Quase todo o conteúdo dinâmico está em três arrays no `<script>` no fim do `index.html`.
-
-### `const C` — cartões da roda giratória
-
-Ordem atual: Jornalista, Assessor de imprensa, **foto**, Redator publicitário, Copywriter. A foto deve ficar no meio, e `let sel` deve apontar para o índice dela (hoje `sel=2`).
-
-Campos:
-- `k`: estilo do cartão: `'w'` (branco), `'w lines'` (branco pautado), `'k'` (grafite), `'r'` (cinza-escuro), `'ph'` (foto).
-- `opt`: título do cartão. Use `|` para forçar quebra de linha (ex.: `'Assessor|de imprensa'`). O tamanho da letra se ajusta sozinho à largura do cartão (função `fit()`).
-- `sm`: frase curta no pé do cartão, **em primeira pessoa**. Acima de 50 caracteres ela fica menor automaticamente (classe `sm-l`).
-- `t` e `p`: título e frase que aparecem embaixo do nome quando o cartão é selecionado.
-- `go`: âncora para onde o clique rola (`'#trabalhos'`).
-- `f`: filtro aplicado ao clicar (`'ass'`, `'jor'`, `'copy'`, `'rev'`).
+Os trabalhos e as abas de filtro são montados a partir de dois arrays no `<script>` no fim do `index.html`.
 
 ### `const W` — cartões de trabalhos publicados
 
@@ -85,11 +72,11 @@ Campos:
 - `s`: nome do veículo no rodapé ("Ler em …"). `u`: link. **Sem `u`, o cartão não é clicável e mostra a descrição completa**; com `u`, a descrição fica limitada a 2 linhas.
 - `cv`: caminho da capa (só revistas, ex.: `'assets/capa-revista-maxima.jpg'`). Cartões com capa ganham a classe `mag`.
 
-Para a grade não ficar com buraco: no desktop são 3 colunas, no tablet 2 e no celular 1. Hoje são 12 cartões (4 linhas de 3).
+No desktop, os cartões aparecem em uma grade responsiva de três colunas (duas em telas intermediárias), sem sobreposição. No celular, aparecem em um carrossel horizontal; use as setas laterais ou deslize para o lado. Os cartões devem acompanhar o conteúdo, sem altura mínima que crie espaços vazios. Os filtros continuam mostrando apenas os trabalhos da categoria selecionada.
 
 ### `const F` — abas de filtro
 
-Ordem combinada com o Rafael: **Tudo, Assessoria, Blogs e landing pages, Redator, Revistas**. Não existe aba "Campanha": o cartão da Campanha ao Senado fica em Assessoria.
+Abas: **Assessoria, Blogs e landing pages, Redator, Revistas**. Não existe aba "Tudo": a página começa mostrando todos os cartões, e clicar novamente na categoria ativa remove o filtro. Não existe aba "Campanha": o cartão da Campanha ao Senado fica em Assessoria.
 
 ### Textos fixos no HTML
 
@@ -108,12 +95,12 @@ Tokens em `:root` no começo do `<style>`:
 | `--red` | `#e85a2c` | laranja de destaque: detalhes, cargos, "Vamos conversar." |
 | `--navy` | `#14171b` | fundos escuros (contato) |
 
-Degradês azuis usados em pontos de clique: `linear-gradient(135deg,#0d2f63 0%,#1f6fd6 55%,#7fb4ee 100%)` (cartão do currículo e fundo da foto da roda) e `#1a5fc0 → #2f7fe0` (botão do WhatsApp).
+Degradê azul usado em pontos de clique: `#1a5fc0 → #2f7fe0` (botões de WhatsApp e ícones sociais ao passar o mouse).
 
 Regras combinadas com o Rafael:
-- Laranja é **detalhe**, nunca fundo de botão. O azul indica "onde clicar".
+- Laranja é usado como detalhe e no botão **"Ver projetos"**; os demais elementos clicáveis mantêm os tratamentos azuis.
 - Fonte principal: **Archivo** (larguras e pesos variáveis). A Courier Prime também é carregada pelo Google Fonts.
-- Animações: a roda balança, a palavra "Portfólio" gira e os cartões crescem ou levantam ao passar o mouse, **inclusive os sem link**. O cartão do currículo tem uma retinha animada e um sublinhado que aparece no hover.
+- Animações: os ícones de áreas profissionais aumentam ao passar o mouse; os cartões de trabalhos crescem ou levantam, **inclusive os sem link**. O cartão do currículo tem uma retinha animada e um sublinhado que aparece no hover.
 - A página deve funcionar bem no celular (testar em ~390px de largura) e nunca ter rolagem horizontal.
 
 ## Preferências de texto do Rafael (importante)
@@ -121,7 +108,7 @@ Regras combinadas com o Rafael:
 - Português do Brasil, linguagem direta e profissional.
 - **Não repetir palavras** próximas. Revise antes de entregar.
 - **Não inventar** experiências, números, datas ou resultados. Use só o que o Rafael informou. Na dúvida, pergunte.
-- Cartões da roda em **primeira pessoa** ("Escrevo…", "Cuido…", "Crio…").
+- As áreas profissionais da abertura são Jornalista, Assessor de imprensa, Redator publicitário e Copywriter.
 - Copywriter usa linguagem de marketing (conversão, SEO, resultado para o cliente).
 - Redator publicitário: "Crio textos para campanhas e marcas" (ele cria **textos** para campanhas, não as campanhas).
 - No "Quem sou eu?", o texto começa direto em "Jornalista e assessor de imprensa…" (sem "Sou").
@@ -134,7 +121,7 @@ Regras combinadas com o Rafael:
 
 ## Fotos
 
-As fotos de `assets/` já estão recortadas. Para trocar ou melhorar uma foto:
+As fotos de `assets/` já estão recortadas. `foto-capa.webp` é a foto real usada na abertura e recebeu apenas o retoque pontual da pinta abaixo da boca; a abertura não aplica filtros ao rosto. Para trocar ou melhorar uma foto:
 
 ```bash
 pip install rembg onnxruntime pymatting pillow opencv-python
@@ -176,8 +163,8 @@ PY
 
 1. Abrir a página e ver o console do navegador sem erros.
 2. Testar em largura de desktop (~1280px) e de celular (~390px).
-3. Conferir que a roda gira, as setas funcionam e o clique num cartão filtra os trabalhos.
-4. Conferir que cada aba de filtro mostra os cartões certos e que "Tudo" mostra todos.
-5. Conferir que a grade de trabalhos não tem buraco.
+3. Conferir que a marca "Portfólio" anima, que os links sociais e CTAs da abertura funcionam.
+4. Conferir que cada aba de filtro mostra os cartões certos; clicar na categoria ativa remove o filtro e mostra todos.
+5. Conferir que a grade do desktop mantém os cartões lado a lado e que, no celular, as setas e o arraste percorrem o carrossel sem espaços vazios excessivos.
 6. Conferir os links: matérias, PDF do currículo, WhatsApp e LinkedIn.
 7. Reler os textos alterados procurando palavras repetidas e erros de português.
