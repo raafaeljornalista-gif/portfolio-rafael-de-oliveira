@@ -310,6 +310,10 @@ a.clip.cvband:hover{filter:brightness(1.08)}
 </section>
 
 <style>
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#1a5fc0 0%,#2f7fe0 100%);color:#fff;box-shadow:0 12px 30px -10px rgba(47,127,224,.8);text-decoration:none;transition:transform .2s,filter .2s}
+.wa-float svg{width:28px;height:28px}
+.wa-float:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.wa-float:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:640px){
   .wrap{padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
   .hero{padding-top:12px}
@@ -369,6 +373,8 @@ a.clip.cvband:hover{filter:brightness(1.08)}
 }
 </style>
 
+<a class="wa-float" href="https://wa.me/5563985120651" target="_blank" rel="noopener" aria-label="Fale comigo pelo WhatsApp" title="Fale comigo pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -423,14 +429,14 @@ const W=[
  {t:'jor',r:'Jornalismo diário',d:'2020 – 2024',h:'Portal T1',p:'Mais de três anos coordenando a produção diária do portal: pautas, entrevistas, edição, alimentação do site e SEO.'},
  {t:'jor',r:'Redator · ULBRA',d:'fev – nov 2023',h:'Portal (EN)Cena',p:'Criação, produção e edição de matérias sobre psicologia e saúde mental para o portal da ULBRA.'}
 ];
-const F=[['all','Tudo'],['ass','Assessoria'],['copy','Blogs e landing pages'],['jor','Redator'],['rev','Revistas']];
+const F=[['ass','Assessoria'],['copy','Blogs e landing pages'],['jor','Redator'],['rev','Revistas']];
 const grid=document.getElementById('grid'),chips=document.getElementById('chips');
 grid.innerHTML=W.map(w=>{const tag=w.u?'a':'div',attr=w.u?` href="${esc(w.u)}" target="_blank" rel="noopener"`:'';const body=`<div class="ret cap"><span>${esc(w.r)}</span><i>${esc(w.d)}</i></div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p>`;const cov=w.cv?`<div class="rv"><img class="cover" src="${w.cv}" alt="${esc(w.ca)}"><div class="rvt">${body}</div></div>`:body;return `<${tag} class="clip${w.dark?' dark':''}${w.cv?' mag':''}" data-t="${w.t}"${attr}>${cov}${w.s?`<div class="src">${w.u?'Ler em ':''}${esc(w.s)}${w.u?' ↗':''}</div>`:''}</${tag}>`}).join('');
 (()=>{let dl=null,pdf=null;const u='curriculo-rafael-de-oliveira.pdf';
 try{window.claude?.use?.('downloads').then(d=>{dl=d;if(d)fetch(u).then(r=>r.ok?r.blob():null).then(b=>{pdf=b}).catch(()=>{})}).catch(()=>{})}catch(e){}
 document.addEventListener('click',e=>{const a=e.target.closest('.cvband');if(!a||!dl||!pdf)return;e.preventDefault();dl.save({filename:'Curriculo_Rafael_de_Oliveira.pdf',data:pdf}).catch(err=>{if(err&&err.code==='declined')return;const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.click()})});})();
 const mag='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h11l5 4v12H4z"/><path d="M15 4v4h5M8 11h8M8 15h8M8 7h4"/></svg>';
-chips.innerHTML=F.map(([k,l],i)=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="false">${k==='rev'?mag:''}${l}</button>`).join('');
+chips.innerHTML=F.map(([k,l])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="false">${k==='rev'?mag:''}${l}</button>`).join('');
 function filter(f){chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));grid.querySelectorAll('.clip').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));grid.scrollLeft=0}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.getAttribute('aria-pressed')==='true'?'all':b.dataset.f)});
 filter('all');
