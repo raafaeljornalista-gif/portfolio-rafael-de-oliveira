@@ -25,50 +25,6 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:850;line-h
 .cap{font-size:12.5px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;line-height:1.25}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*:not(.sway):not(.word),*::before,*::after{animation:none!important;transition:none!important}.sway{animation-duration:9s!important}}
-@media(max-width:640px){
-  .wrap{padding-inline:max(16px,env(safe-area-inset-right))}
-  .hero{padding-top:12px}
-  .hero nav{justify-content:center;gap:4px 14px}
-  .hero nav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
-  .stage{min-height:180px}
-  .block{width:112px}
-  .role{margin-top:8px}
-  .wheel{height:390px;--r:clamp(300px,78vw,330px);--cw:clamp(112px,29vw,128px)}
-  .say{top:8px;width:calc(100% - 32px)}
-  .say b{font-size:22px}
-  .say span{font-size:13px;min-height:2.8em}
-  .ctrl{inset:58% 0 auto}
-  .ctrl button{width:44px;height:44px}
-  .work{padding-block:48px 56px}
-  .head{align-items:flex-start}
-  .head h2{font-size:38px}
-  .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:none}
-  .grid{gap:12px}
-  .clip{padding:14px 16px}
-  .clip.camp{grid-column:auto}
-  .exp{padding-block:56px}
-  .box h2{font-size:38px}
-  .box li{font-size:15px}
-  .clip.cvband{min-height:112px;padding:20px}
-  .cvband b{font-size:20px;max-width:12ch}
-  .cvband .tap{width:44px}
-  .contact{padding-block:56px 40px}
-  .contact h2{font-size:42px}
-  .wa-cta{width:100%;justify-content:center}
-  .ctl{align-items:flex-start;flex-direction:column;gap:8px;margin-top:32px}
-  .ctl a{overflow-wrap:anywhere}
-  .contact footer{line-height:1.5}
-}
-@media(max-width:380px){
-  .hero nav{gap:2px 10px}
-  .wheel{height:380px;--r:294px;--cw:108px}
-  .say b{font-size:20px}
-  .say span{font-size:12.5px}
-  .head h2,.box h2{font-size:34px}
-  .contact h2{font-size:38px}
-}
 </style>
 </head>
 <body>
@@ -114,7 +70,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
 </header>
 
 <style>
-.wheel{position:relative;height:clamp(410px,53vw,620px);overflow:hidden;--r:clamp(330px,46vw,600px);--cw:clamp(128px,15vw,200px)}
+.wheel{position:relative;height:clamp(360px,45vw,540px);overflow:hidden;--r:clamp(330px,46vw,600px);--cw:clamp(128px,15vw,200px)}
 .pivot{position:absolute;left:50%;bottom:calc(var(--r) * -0.55);width:0;height:0}
 .spin{position:absolute;left:0;top:0;transition:rotate .7s cubic-bezier(.2,.8,.2,1)}
 .sway{position:absolute;animation:sway 6s ease-in-out infinite alternate!important}
@@ -153,7 +109,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red
 .ctrl button:disabled{opacity:.38;cursor:not-allowed}
 .ctrl button:disabled:hover{background:var(--bg);color:var(--ink)}
 .say{position:absolute;left:50%;top:14px;translate:-50% 0;width:min(560px,92%);text-align:center;z-index:2}
-.say b{display:block;font-stretch:115%;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(22px,2.8vw,32px);line-height:1.15;margin-bottom:4px}
+.say b{display:block;font-stretch:115%;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(28px,3.8vw,42px);line-height:1.15;margin-bottom:4px}
 .say span{display:block;white-space:pre-line;color:var(--mute);font-size:14.5px;min-height:3.2em}
 .say a{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
 </style>
@@ -352,6 +308,58 @@ a.clip.cvband:hover{filter:brightness(1.08)}
     <footer>Rafael de Oliveira · Jornalista e psicólogo · Palmas, Tocantins</footer>
   </div>
 </section>
+
+<style>
+@media(max-width:640px){
+  .wrap{padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .hero{padding-top:12px}
+  .hero nav{justify-content:center;gap:4px 14px}
+  .hero nav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+  .stage{min-height:180px}
+  .block{width:112px}
+  .role{margin-top:8px}
+  .wheel{height:340px;--r:clamp(270px,76vw,300px);--cw:clamp(108px,29vw,120px)}
+  .say{top:8px;width:calc(100% - 32px)}
+  .say b{font-size:25px}
+  .say span{font-size:13px;min-height:2.8em}
+  .ctrl{inset:58% 0 auto}
+  .ctrl button{width:44px;height:44px}
+  .work{padding-block:48px 56px}
+  .head{align-items:flex-start}
+  .head h2{font-size:38px}
+  .chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .clip{padding:14px 16px}
+  .clip.camp{grid-column:auto}
+  .rv{grid-template-columns:minmax(0,1fr)}
+  .rv .cover{width:120px}
+  .cvlink small{display:none}
+  .exp{padding-block:56px}
+  .box{grid-template-columns:minmax(0,1fr)}
+  .box h2{font-size:38px}
+  .box li{font-size:15px}
+  .job-all ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .clip.cvband{min-height:112px;padding:20px}
+  .cvband b{font-size:20px;max-width:12ch}
+  .cvband .tap{width:44px}
+  .contact{padding-block:56px 40px}
+  .contact h2{font-size:42px}
+  .wa-cta{width:100%;justify-content:center}
+  .ctl{align-items:flex-start;flex-direction:column;gap:8px;margin-top:32px}
+  .ctl a{overflow-wrap:anywhere}
+  .contact footer{line-height:1.5}
+}
+@media(max-width:380px){
+  .hero nav{gap:2px 10px}
+  .wheel{height:330px;--r:270px;--cw:108px}
+  .say b{font-size:23px}
+  .say span{font-size:12.5px}
+  .head h2,.box h2{font-size:34px}
+  .contact h2{font-size:38px}
+}
+</style>
 
 <script>
 {
